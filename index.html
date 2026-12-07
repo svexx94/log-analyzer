@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анализатор серверных логов</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Анализатор серверных логов</h1>
+  </header>
+
+  <main>
+    <!-- Ввод логов -->
+    <section class="panel">
+      <h2>Исходные логи</h2>
+      <textarea id="rawLogs" rows="14" spellcheck="false"
+        placeholder="Вставьте сюда сырой текст логов..."></textarea>
+      <div class="buttons">
+        <button id="btnSample" type="button">Вставить тестовые логи</button>
+        <button id="btnParse" type="button" class="primary">Разобрать логи</button>
+        <button id="btnAnonymize" type="button">Обезличить логи</button>
+      </div>
+    </section>
+
+    <!-- Сводная статистика -->
+    <section class="panel">
+      <h2>Сводная статистика</h2>
+      <div id="stats" class="stats-grid">
+        <p class="hint">Нажмите «Разобрать логи», чтобы увидеть статистику.</p>
+      </div>
+    </section>
+
+    <!-- Фильтры -->
+    <section class="panel">
+      <h2>Фильтры</h2>
+      <div class="filters">
+        <label>
+          Уровень:
+          <select id="filterLevel">
+            <option value="ALL">Все</option>
+            <option value="INFO">INFO</option>
+            <option value="WARN">WARN</option>
+            <option value="ERROR">ERROR</option>
+          </select>
+        </label>
+
+        <label>
+          Статус:
+          <select id="filterStatus">
+            <option value="ALL">Все</option>
+            <option value="2xx">2xx</option>
+            <option value="4xx">4xx</option>
+            <option value="5xx">5xx</option>
+          </select>
+        </label>
+
+        <label class="grow">
+          Поиск по IP / пути / сообщению:
+          <input id="filterSearch" type="search" placeholder="например, /api или 192.168">
+        </label>
+      </div>
+    </section>
+
+    <!-- Таблица -->
+    <section class="panel">
+      <h2>Разобранные записи</h2>
+      <div class="table-wrap">
+        <table id="logsTable">
+          <thead>
+            <tr>
+              <th>Время</th>
+              <th>Уровень</th>
+              <th>IP</th>
+              <th>Метод</th>
+              <th>Путь</th>
+              <th>Статус</th>
+              <th>Время ответа, ms</th>
+              <th>Сообщение</th>
+            </tr>
+          </thead>
+          <tbody id="logsBody">
+            <tr><td colspan="8" class="hint">Нет данных. Нажмите «Разобрать логи».</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Обезличенные логи -->
+    <section class="panel">
+      <h2>Обезличенные логи</h2>
+      <div class="buttons">
+        <button id="btnCopy" type="button">Копировать результат</button>
+        <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+      </div>
+      <pre id="anonymizedOutput" class="anonymized"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
